@@ -2,3 +2,4 @@
 *.zip
 dist-artifact/
 photos/
+__pycache__/

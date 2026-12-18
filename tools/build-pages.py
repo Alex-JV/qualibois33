@@ -179,13 +179,17 @@ def etapes(p):
 </section>
 '''
 
+def vignette(chantier_id, photo, legende, sous):
+    """Vignette cliquable vers un chantier de la page Réalisations (accueil et pages métier)."""
+    c = PAR_ID[chantier_id]
+    return (f'<a class="lien-chantier" href="realisations.html#{chantier_id}"><figure>'
+            f'<img src="{fichier(chantier_id, photo, petite=True)}" alt="{e(c["titre"])}" loading="lazy">'
+            f'<figcaption><strong>{e(legende)}</strong>{e(sous)}<span class="voir">· Voir le chantier</span></figcaption></figure></a>')
+
 def galerie(p):
-    figs = ''.join(f'\n      <figure><img src="img/{img}" alt="{e(alt)}" loading="lazy"><figcaption><strong>{e(cap)}</strong>Gironde</figcaption></figure>'
-                   for img, alt, cap in p['galerie'])
-    fond = '' if p.get('etapes') else ' sable'
-    fond = ' sable' if not p.get('etapes') else ' sable'
+    figs = ''.join('\n      ' + vignette(i, photo, legende, 'Gironde') for i, photo, legende in GALERIES[p['slug']])
     return f'''
-<section class="section{fond}">
+<section class="section sable">
   <div class="container">
     <div class="entete-section">
       <p class="kicker">Réalisations</p>
@@ -193,6 +197,7 @@ def galerie(p):
     </div>
     <div class="galerie quatre">{figs}
     </div>
+    <div class="centre-bouton"><a class="btn btn-plein" href="realisations.html#m-{p['slug']}">Voir tous nos chantiers</a></div>
   </div>
 </section>
 '''
@@ -278,7 +283,7 @@ def build(p):
     return head(p) + header(p) + hero(p) + intro(p) + colonnes(p) + etapes(p) + galerie(p) + cta(p) + FOOTER
 
 from pages_data import PAGES
-from realisations_data import CHANTIERS
+from realisations_data import CHANTIERS, METIERS, ACCUEIL, GALERIES, PAR_ID, fichier
 
 REALISATIONS = {
     'slug': 'realisations',
@@ -290,23 +295,56 @@ REALISATIONS = {
     'cta': "Un projet similaire ?",
 }
 
+VISIBLES = 3  # photos affichées par chantier ; les autres s'ouvrent dans la visionneuse
+
+def pluriel(n, mot):
+    return f"{n} {mot}{'s' if n > 1 else ''}"
+
+def carte_chantier(c):
+    n = len(c['photos'])
+    liens = ''
+    for k, photo in enumerate(c['photos']):
+        grande = fichier(c['id'], photo)
+        if k < VISIBLES:
+            reste = f'<span class="plus" aria-hidden="true">+{n - VISIBLES}</span>' if k == VISIBLES - 1 and n > VISIBLES else ''
+            liens += (f'\n        <a class="agrandir" href="{grande}" aria-label="Agrandir la photo {k + 1} sur {n}">'
+                      f'<img src="{fichier(c["id"], photo, petite=True)}" alt="{e(c["titre"])}, photo {k + 1}" loading="lazy">{reste}</a>')
+        else:
+            liens += f'\n        <a class="agrandir" href="{grande}" hidden></a>'
+    return f'''
+      <article class="chantier" id="{c['id']}">
+        <div class="chantier-photos" data-titre="{e(c['titre'])}">{liens}
+        </div>
+        <h3>{e(c['titre'])}</h3>
+        <p class="chantier-meta">{pluriel(n, 'photo')}</p>
+      </article>'''
+
+def sommaire():
+    liens = ''.join(
+        f'\n      <a href="#m-{slug}">{e(nom)} <span>{sum(c["metier"] == slug for c in CHANTIERS)}</span></a>'
+        for slug, nom, _ in METIERS)
+    return f'''
+<nav class="sommaire-metiers" aria-label="Chantiers par métier">
+  <div class="container">{liens}
+  </div>
+</nav>
+'''
+
 def chantiers():
     blocs = ''
-    for i, c in enumerate(CHANTIERS):
-        n = len(c['photos'])
-        figs = ''.join(
-            f'\n        <figure><button type="button" class="agrandir" aria-label="Agrandir : {e(alt)}"><img src="img/{img}" alt="{e(alt)}" loading="lazy"></button></figure>'
-            for img, alt in c['photos'])
+    for i, (slug, nom, page) in enumerate(METIERS):
+        liste = [c for c in CHANTIERS if c['metier'] == slug]
+        cartes = ''.join(carte_chantier(c) for c in liste)
         fond = ' sable' if i % 2 else ''
         blocs += f'''
-<section class="section chantier{fond}" id="{c['id']}">
+<section class="section metier-chantiers{fond}" id="m-{slug}">
   <div class="container">
-    <div class="chantier-entete">
-      <p class="kicker">{e(c['metier'])} · Gironde</p>
-      <h2 class="titre">{e(c['titre'])}</h2>
-      <p>{e(c['texte'])}</p>
+    <div class="entete-section">
+      <p class="kicker">{pluriel(len(liste), 'chantier')} · Gironde</p>
+      <h2 class="titre">{e(nom)}</h2>
+      <p><a class="lien-metier" href="{page}">Découvrir notre métier <svg class="ico"><use href="#i-fleche"/></svg></a></p>
     </div>
-    <div class="chantier-photos n{n}">{figs}
+    <div class="chantiers">{cartes}
     </div>
   </div>
 </section>
@@ -326,7 +364,19 @@ def build_realisations():
     p = REALISATIONS
     pied = FOOTER.replace('<script src="js/main.js"></script>', '<script src="js/main.js"></script>\n<script src="js/realisations.js"></script>')
     assert pied != FOOTER
-    return head(p) + header(p) + hero(p) + chantiers() + cta(p) + VISIONNEUSE + pied
+    return head(p) + header(p) + hero(p) + sommaire() + chantiers() + cta(p) + VISIONNEUSE + pied
+
+DEBUT, FIN = '<!-- vignettes-chantiers:debut -->', '<!-- vignettes-chantiers:fin -->'
+
+def maj_accueil():
+    """Réécrit les vignettes « Réalisations » de l'accueil (index.html est écrit à la main, seul ce bloc est généré)."""
+    f = SITE / 'index.html'
+    page = f.read_text(encoding='utf-8')
+    a, b = page.index(DEBUT) + len(DEBUT), page.index(FIN)
+    nom = {slug: n for slug, n, _ in METIERS}
+    figs = ''.join('\n      ' + vignette(i, photo, legende, nom[PAR_ID[i]['metier']] + ' · Gironde') for i, photo, legende in ACCUEIL)
+    f.write_text(page[:a] + figs + '\n      ' + page[b:], encoding='utf-8')
+    print('mis à jour', f.name, '(vignettes des réalisations)')
 
 if __name__ == '__main__':
     for p in PAGES:
@@ -336,3 +386,4 @@ if __name__ == '__main__':
     out = SITE / 'realisations.html'
     out.write_text(build_realisations(), encoding='utf-8')
     print('écrit', out.name, len(out.read_text(encoding='utf-8')), 'octets')
+    maj_accueil()

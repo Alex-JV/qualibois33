@@ -307,18 +307,28 @@ p{margin:0 0 1em}
 }
 
 /* Page Réalisations */
-.chantier{scroll-margin-top:70px}
-.chantier-entete{max-width:760px;margin-bottom:26px}
-.chantier-entete p:not(.kicker){color:var(--gris);font-size:18px;margin:10px 0 0}
-.chantier-photos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-.chantier-photos figure{margin:0;position:relative;aspect-ratio:4/3;border-radius:var(--radius);overflow:hidden;background:var(--sable);min-width:0}
-.chantier-photos figure:first-child{grid-column:span 2;grid-row:span 2;aspect-ratio:auto}
-.chantier-photos.n2{grid-template-columns:repeat(2,1fr)}
-.chantier-photos.n2 figure:first-child{grid-column:auto;grid-row:auto;aspect-ratio:4/3}
-.chantier-photos .agrandir{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;background:none;cursor:zoom-in;display:block}
+.sommaire-metiers{background:var(--sable);border-bottom:1px solid var(--ligne)}
+.sommaire-metiers .container{display:flex;flex-wrap:wrap;gap:10px;padding-block:18px}
+.sommaire-metiers a{display:inline-flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;background:var(--blanc);border:1px solid var(--ligne);color:var(--encre);text-decoration:none;font-family:var(--display);text-transform:uppercase;letter-spacing:.06em;font-weight:600;font-size:16px;transition:border-color .15s,color .15s}
+.sommaire-metiers a:hover{border-color:var(--brun);color:var(--brun)}
+.sommaire-metiers a span{font-family:var(--texte);font-size:13px;letter-spacing:0;color:var(--gris);background:var(--sable);border-radius:999px;min-width:24px;padding:1px 7px;text-align:center}
+.metier-chantiers,.chantier{scroll-margin-top:70px}
+.metier-chantiers .entete-section{margin-bottom:34px}
+.lien-metier{font-family:var(--display);text-transform:uppercase;letter-spacing:.07em;font-weight:600;text-decoration:none;font-size:17px;display:inline-flex;align-items:center;gap:8px}
+.lien-metier .ico{transition:transform .15s}
+.lien-metier:hover .ico{transform:translateX(4px)}
+.chantiers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 32px}
+.chantier h3{font-size:23px;line-height:1.12;margin-top:16px;text-transform:uppercase;letter-spacing:.03em}
+.chantier-meta{color:var(--gris);font-size:15px;margin:6px 0 0}
+.chantier-photos{display:grid;grid-template-columns:2fr 1fr;grid-template-rows:1fr 1fr;gap:8px;aspect-ratio:2/1;border-radius:var(--radius);overflow:hidden}
+.chantier-photos .agrandir{position:relative;display:block;overflow:hidden;background:var(--ligne);cursor:zoom-in;min-width:0;min-height:0}
+.chantier-photos .agrandir:first-child{grid-row:span 2}
 .chantier-photos img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .5s}
-.chantier-photos figure:hover img{transform:scale(1.04)}
+.chantier-photos .agrandir:hover img{transform:scale(1.04)}
 .chantier-photos .agrandir:focus-visible{outline:3px solid var(--brun);outline-offset:-3px}
+.chantier-photos .plus{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:rgba(20,14,9,.56);color:#fff;font-family:var(--display);font-weight:600;font-size:34px;letter-spacing:.02em}
+.chantier:target .chantier-photos{box-shadow:0 0 0 4px var(--bois)}
+.chantier:target h3{color:var(--brun)}
 .galerie a.lien-chantier{display:block;color:inherit;text-decoration:none;min-width:0}
 .galerie figcaption .voir{display:inline-flex;align-items:center;gap:6px;margin-left:8px;opacity:.85}
 .visionneuse{position:fixed;inset:0;z-index:100;background:rgba(20,14,9,.94);display:flex;align-items:center;justify-content:center;padding:56px 64px}
@@ -327,13 +337,17 @@ p{margin:0 0 1em}
 .visionneuse figcaption{color:#F3E6D6;font-size:16px;text-align:center}
 .visionneuse button{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:0;border-radius:50%;width:48px;height:48px;font-size:32px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center}
 .visionneuse button:hover{background:rgba(255,255,255,.24)}
+.visionneuse button:disabled,.visionneuse button:disabled:hover{opacity:.25;cursor:default;background:rgba(255,255,255,.12)}
 .visionneuse .v-fermer{top:14px;right:14px}
 .visionneuse .v-prec{left:10px;top:50%;transform:translateY(-50%)}
 .visionneuse .v-suiv{right:10px;top:50%;transform:translateY(-50%)}
-@media (max-width:1024px){.chantier{scroll-margin-top:100px}}
+@media (max-width:1024px){.metier-chantiers,.chantier{scroll-margin-top:100px}}
 @media (max-width:640px){
-  .chantier-photos{grid-template-columns:repeat(2,1fr);gap:10px}
-  .chantier-photos figure:first-child{grid-column:span 2;grid-row:auto;aspect-ratio:4/3}
+  .chantiers{grid-template-columns:1fr;gap:34px}
+  .chantier h3{font-size:21px}
+  .chantier-photos{gap:6px}
+  .sommaire-metiers .container{gap:8px;padding-block:14px}
+  .sommaire-metiers a{font-size:15px;padding:7px 12px}
   .visionneuse{padding:56px 8px}
   .visionneuse .v-prec,.visionneuse .v-suiv{top:auto;bottom:12px;transform:none}
   .visionneuse .v-prec{left:calc(50% - 60px)}.visionneuse .v-suiv{right:calc(50% - 60px)}
