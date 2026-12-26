@@ -76,13 +76,22 @@
       };
       if (valeur('email')) donnees.email = valeur('email');
       if (bouton) { bouton.disabled = true; bouton.textContent = 'Envoi en cours…'; }
+      if (message) { message.classList.remove('erreur'); message.hidden = false; message.textContent = 'Envoi de votre demande, cela peut prendre quelques secondes…'; }
+      /* Corps « formulaire classique » plutôt que JSON : le navigateur n'a pas à faire de requête
+         préalable, ce qui divise l'attente par deux quand le service est lent. Abandon au bout de 45 s. */
+      var corps = new URLSearchParams();
+      Object.keys(donnees).forEach(function (cle) { corps.append(cle, donnees[cle]); });
+      var arret = window.AbortController ? new AbortController() : null;
+      var minuterie = setTimeout(function () { if (arret) arret.abort(); }, 45000);
       fetch(ENVOI, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-        body: JSON.stringify(donnees)
+        headers: { 'Accept': 'application/json' },
+        body: corps,
+        signal: arret ? arret.signal : undefined
       }).then(function (r) {
         return r.json().then(function (j) { return r.ok && String(j.success) === 'true'; });
       }).catch(function () { return false; }).then(function (envoye) {
+        clearTimeout(minuterie);
         if (bouton) { bouton.disabled = false; bouton.textContent = libelle; }
         if (envoye) { form.reset(); dire(merci); }
         else dire('Votre demande n\'a pas pu être envoyée. Appelez-nous au 06 66 71 36 07 ou écrivez à qualibois33@gmail.com.', true);

@@ -282,7 +282,7 @@ FOOTER = '''
   </div>
 </footer>
 
-<script src="js/main.js"></script>
+<script src="js/main.js?v=2"></script>
 </body>
 </html>
 '''
@@ -372,7 +372,7 @@ VISIONNEUSE = '''
 
 def build_realisations():
     p = REALISATIONS
-    pied = FOOTER.replace('<script src="js/main.js"></script>', '<script src="js/main.js"></script>\n<script src="js/realisations.js"></script>')
+    pied = FOOTER.replace('<script src="js/main.js?v=2"></script>', '<script src="js/main.js?v=2"></script>\n<script src="js/realisations.js"></script>')
     assert pied != FOOTER
     return head(p) + header(p) + hero(p) + sommaire() + chantiers() + cta(p) + VISIONNEUSE + pied
 
