@@ -17,15 +17,11 @@ Lien public : https://alex-jv.github.io/qualibois33/
 Chaque `git push` sur `main` republie le dossier `site/` via `.github/workflows/pages.yml`
 (une minute environ). Les pages portent une balise `noindex` tant que c'est une maquette.
 
-## Démo : charpente qui s'assemble au défilement (29/10/2026)
+## Démo « charpente pièce par pièce » (retirée le 26/12/2026)
 
-`site/demo-charpente.html` est une copie de l'accueil avec une section « Une charpente traditionnelle,
-pièce par pièce » insérée après la présentation : une vue éclatée isométrique (2 fermes, 5 pannes,
-24 chevrons) dessinée en SVG par `site/js/charpente-eclatee.js`, qui s'assemble au fil du défilement
-(section collante de 340vh, cinq étapes commentées). Styles dans `site/css/charpente-eclatee.css`.
-Aucune dépendance, ~8 Ko. Respecte `prefers-reduced-motion` (vue assemblée fixe). La page n'est pas
-reliée au menu. Pour l'intégrer à l'accueil : copier la section et les deux balises link/script
-dans `index.html`, puis supprimer la démo.
+L'animation de charpente en vue éclatée qui s'assemble au défilement (`demo-charpente.html`,
+`css/charpente-eclatee.css`, `js/charpente-eclatee.js`) a été retirée du site : pas souhaitée pour le moment.
+Elle se retrouve dans l'historique git (dernier commit qui la contient : `8ef7f66`).
 
 ## Prévisualisation locale (06/11/2026)
 
@@ -64,5 +60,3 @@ puis `build-pages.py`. Liens directs : `realisations.html#<id du chantier>` et `
 - `MAQUETTE = True` dans `build-pages.py` : bandeau « Maquette v1 » et balise `noindex` sur les pages générées.
   Le jour de la bascule de qualibois33.com : passer à `False`, régénérer, et retirer à la main les mêmes
   éléments de `site/index.html` (bandeau, `noindex`, « Maquette v1 » du pied de page).
-- `site/demo-charpente.html` est une ancienne copie de l'accueil (vignettes et liens périmés) : à intégrer
-  à l'accueil ou à supprimer avant la bascule.
