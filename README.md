@@ -50,3 +50,19 @@ sur un PDF le 17/12/2026. Originaux rangés par chantier dans `photos/chantiers-
 
 Pour changer une photo ou un titre : modifier `realisations_data.py`, relancer `photos-chantiers.py`
 puis `build-pages.py`. Liens directs : `realisations.html#<id du chantier>` et `realisations.html#m-<métier>`.
+
+## Formulaire de devis, mentions légales, icône (26/12/2026)
+
+- Formulaire de l'accueil (`site/js/main.js`) : envoi par email à qualibois33@gmail.com via FormSubmit
+  (`https://formsubmit.co/ajax/<adresse>`), sans serveur. Le tout premier envoi déclenche un mail d'activation
+  à valider une fois par Yoan ; tant que ce n'est pas fait, le visiteur voit le message d'échec avec le
+  téléphone et l'email. Champ piège `site_web` contre les robots.
+- `site/mentions-legales.html` (mentions légales + politique de confidentialité, ancre `#confidentialite`) :
+  texte dans `LEGAL_CORPS` de `tools/build-pages.py`. Pas de médiateur de la consommation indiqué (Yoan n'en a pas).
+- `site/favicon.ico`, `favicon.png`, `apple-touch-icon.png` : tirés du logo. `sitemap.xml` et `robots.txt`
+  générés par `build-pages.py` pour le domaine définitif.
+- `MAQUETTE = True` dans `build-pages.py` : bandeau « Maquette v1 » et balise `noindex` sur les pages générées.
+  Le jour de la bascule de qualibois33.com : passer à `False`, régénérer, et retirer à la main les mêmes
+  éléments de `site/index.html` (bandeau, `noindex`, « Maquette v1 » du pied de page).
+- `site/demo-charpente.html` est une ancienne copie de l'accueil (vignettes et liens périmés) : à intégrer
+  à l'accueil ou à supprimer avant la bascule.

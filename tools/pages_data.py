@@ -138,7 +138,7 @@ PAGES = [
  'slug': 'avant-toit',
  'title': "Rénovation d'avant-toit à Cestas et en Gironde · Qualibois 33",
  'description': "Rénovation d'avant-toits : lambris en sous-face en PVC ou en bois, bandeaux de rive en bois, PVC ou aluminium, posés par Qualibois 33 à Cestas, près de Bordeaux. Devis gratuit.",
- 'hero': 'gouttiere-03.jpg',
+ 'hero': 'avant-toit-maison-renovee.jpg',
  'kicker': "Charpentiers couvreurs à Cestas, en Gironde", 'h1': "Avant-toit",
  'sous': "Rénovation de vos avant-toits : lambris en sous-face en PVC ou en bois, bandeaux de rive en bois, PVC ou aluminium.",
  'intro_h2': "Des avant-toits rénovés, propres et durables",

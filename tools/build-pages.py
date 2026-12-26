@@ -5,6 +5,13 @@ import pathlib, html
 
 SITE = pathlib.Path(__file__).resolve().parent.parent / 'site'
 
+# Tant que le site est une maquette (hébergée sur github.io) : bandeau « Maquette » et balise noindex.
+# À passer à False le jour où qualibois33.com pointe sur ce site (et retirer les mêmes éléments de index.html).
+MAQUETTE = True
+NOINDEX = '<meta name="robots" content="noindex, nofollow">\n' if MAQUETTE else ''
+RUBAN = '<div class="ruban"><strong>Maquette v1</strong> · textes, chiffres et photos provisoires, à valider avec Qualibois 33</div>\n' if MAQUETTE else ''
+DOMAINE = 'https://qualibois33.com/'
+
 NAV = [
     ('index.html', 'Accueil'),
     ('charpente.html', 'Charpente'), ('couverture.html', 'Couverture'), ('zinguerie.html', 'Zinguerie'),
@@ -44,10 +51,12 @@ def head(p):
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
-<title>{e(p['title'])}</title>
+{NOINDEX}<title>{e(p['title'])}</title>
 <meta name="description" content="{e(p['description'])}">
 <link rel="canonical" href="https://qualibois33.com/{p['slug']}.html">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta property="og:title" content="{e(p['title'])}">
 <meta property="og:description" content="{e(p['sous'])}">
 <meta property="og:image" content="https://qualibois33.com/img/{p['hero']}">
@@ -69,8 +78,7 @@ def header(p):
     return f'''{SPRITE}
 
 <a class="skip" href="#contenu">Aller au contenu</a>
-<div class="ruban"><strong>Maquette v1</strong> · textes, chiffres et photos provisoires, à valider avec Qualibois 33</div>
-
+{RUBAN}
 <div class="topbar">
   <div class="container">
     <div class="gauche">Charpente, toiture et construction bois à Cestas, en Gironde</div>
@@ -252,7 +260,7 @@ FOOTER = '''
     <div>
       <h3>L'entreprise</h3>
       <ul>
-        <li><a href="index.html#entreprise">Qui sommes-nous</a></li><li><a href="realisations.html">Réalisations</a></li><li><a href="index.html#equipe">L'équipe</a></li><li><a href="index.html#zone">Zone d'intervention</a></li><li><a href="index.html#contact">Contact et devis</a></li><li><a href="#">Mentions légales</a></li><li><a href="#">Politique de confidentialité</a></li>
+        <li><a href="index.html#entreprise">Qui sommes-nous</a></li><li><a href="realisations.html">Réalisations</a></li><li><a href="index.html#equipe">L'équipe</a></li><li><a href="index.html#zone">Zone d'intervention</a></li><li><a href="index.html#contact">Contact et devis</a></li><li><a href="mentions-legales.html">Mentions légales</a></li><li><a href="mentions-legales.html#confidentialite">Politique de confidentialité</a></li>
       </ul>
     </div>
     <div>
@@ -269,7 +277,7 @@ FOOTER = '''
   <div class="footer-bas">
     <div class="container">
       <span>© <span data-annee>2026</span> Qualibois 33 · SARL au capital de 2 000 € · SIREN 910 187 566</span>
-      <span>Maquette v1 · <a href="#">Mentions légales</a></span>
+      <span>MENTION_MAQUETTE<a href="mentions-legales.html">Mentions légales</a> · <a href="mentions-legales.html#confidentialite">Confidentialité</a></span>
     </div>
   </div>
 </footer>
@@ -278,6 +286,8 @@ FOOTER = '''
 </body>
 </html>
 '''
+
+FOOTER = FOOTER.replace('MENTION_MAQUETTE', 'Maquette v1 · ' if MAQUETTE else '')
 
 def build(p):
     return head(p) + header(p) + hero(p) + intro(p) + colonnes(p) + etapes(p) + galerie(p) + cta(p) + FOOTER
@@ -366,6 +376,67 @@ def build_realisations():
     assert pied != FOOTER
     return head(p) + header(p) + hero(p) + sommaire() + chantiers() + cta(p) + VISIONNEUSE + pied
 
+LEGAL = {
+    'slug': 'mentions-legales',
+    'title': "Mentions légales et confidentialité · Qualibois 33",
+    'description': "Mentions légales et politique de confidentialité du site de Qualibois 33, charpente, couverture et construction bois à Cestas (Gironde).",
+    'sous': "Mentions légales et politique de confidentialité du site de Qualibois 33.",
+    'hero': 'hero-charpente.jpg',
+}
+
+LEGAL_CORPS = '''
+<section class="section page-texte">
+  <div class="container">
+    <nav class="fil sombre" aria-label="Fil d'Ariane"><a href="index.html">Accueil</a><span aria-hidden="true">›</span><span>Mentions légales</span></nav>
+    <h1 class="titre">Mentions légales</h1>
+
+    <h2>Éditeur du site</h2>
+    <p><strong>Qualibois 33</strong>, société à responsabilité limitée (SARL) au capital de 2 000 €<br>
+    Siège social : 1 chemin des Tenques, 33610 Cestas<br>
+    SIREN 910 187 566 · SIRET 910 187 566 00013<br>
+    TVA intracommunautaire : FR03910187566<br>
+    Téléphone : <a href="tel:+33666713607">06 66 71 36 07</a> · Email : <a href="mailto:qualibois33@gmail.com">qualibois33@gmail.com</a></p>
+    <p>Directeur de la publication : Yoan Bonneteau, gérant.</p>
+
+    <h2>Assurance</h2>
+    <p>Les travaux réalisés par Qualibois 33 sont couverts par une assurance de responsabilité civile décennale souscrite auprès d'AXA. L'attestation d'assurance est remise sur simple demande.</p>
+
+    <h2>Hébergement</h2>
+    <p>Le site est hébergé par GitHub Pages, service de GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, États-Unis (<a href="https://pages.github.com/" target="_blank" rel="noopener">pages.github.com</a>).</p>
+
+    <h2>Propriété intellectuelle</h2>
+    <p>Les textes, le logo et les photographies de ce site appartiennent à Qualibois 33. Les photographies montrent des chantiers réalisés par l'entreprise. Toute reproduction, même partielle, est soumise à l'accord préalable de Qualibois 33.</p>
+
+    <h2 id="confidentialite">Politique de confidentialité</h2>
+    <h3>Les informations que vous nous confiez</h3>
+    <p>Le formulaire de demande de devis recueille votre nom, votre téléphone et, si vous les indiquez, votre email, la commune du chantier, le type de projet et votre message. Ces informations servent uniquement à vous rappeler, à préparer la visite et à établir votre devis.</p>
+    <p>Elles sont reçues par Qualibois 33, qui en est responsable, et ne sont ni vendues ni cédées. Elles sont conservées deux ans au maximum après notre dernier échange.</p>
+    <h3>Acheminement du formulaire</h3>
+    <p>Votre demande nous parvient par email par l'intermédiaire du service d'envoi de formulaires FormSubmit, qui en conserve une copie pendant trente jours avant de la supprimer.</p>
+    <h3>Vos droits</h3>
+    <p>Vous pouvez à tout moment demander à consulter, corriger ou supprimer les informations qui vous concernent, ou vous opposer à leur utilisation, en écrivant à <a href="mailto:qualibois33@gmail.com">qualibois33@gmail.com</a> ou à l'adresse du siège. Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir la CNIL (<a href="https://www.cnil.fr/" target="_blank" rel="noopener">cnil.fr</a>).</p>
+    <h3>Cookies et mesure d'audience</h3>
+    <p>Ce site ne dépose aucun cookie publicitaire et n'utilise aucun outil de mesure d'audience. Les polices d'écriture sont chargées depuis Google Fonts : pour les afficher, votre navigateur transmet votre adresse IP à Google.</p>
+
+    <p class="maj">Dernière mise à jour : 26 décembre 2026.</p>
+  </div>
+</section>
+
+</main>
+'''
+
+def build_legal():
+    p = LEGAL
+    return head(p) + header(p) + LEGAL_CORPS + FOOTER
+
+def plan_du_site():
+    """sitemap.xml et robots.txt, pour le domaine définitif."""
+    pages = ['', *[f"{p['slug']}.html" for p in PAGES], 'realisations.html', 'mentions-legales.html']
+    urls = ''.join(f'  <url><loc>{DOMAINE}{u}</loc></url>\n' for u in pages)
+    (SITE / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + urls + '</urlset>\n', encoding='utf-8')
+    (SITE / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {DOMAINE}sitemap.xml\n', encoding='utf-8')
+    print('écrit sitemap.xml et robots.txt')
+
 DEBUT, FIN = '<!-- vignettes-chantiers:debut -->', '<!-- vignettes-chantiers:fin -->'
 
 def maj_accueil():
@@ -387,3 +458,7 @@ if __name__ == '__main__':
     out.write_text(build_realisations(), encoding='utf-8')
     print('écrit', out.name, len(out.read_text(encoding='utf-8')), 'octets')
     maj_accueil()
+    out = SITE / 'mentions-legales.html'
+    out.write_text(build_legal(), encoding='utf-8')
+    print('écrit', out.name)
+    plan_du_site()

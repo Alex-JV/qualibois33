@@ -1,4 +1,4 @@
-// Qualibois 33 — maquette v1 : menu mobile, ombre d'en-tête, formulaire de démonstration.
+// Qualibois 33 — maquette v1 : menu mobile, ombre d'en-tête, formulaire de devis.
 (function () {
   // Arrivée par un lien : toujours démarrer en haut de la page (certains navigateurs, surtout en fichier local,
   // restaurent l'ancienne position de défilement). Le retour arrière du navigateur garde son comportement normal.
@@ -41,16 +41,52 @@
     if (fermer) fermer.addEventListener('click', fermerMenu);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fermerMenu(); });
   }
+  /* Formulaire de devis : envoi par email à Qualibois 33 via le service FormSubmit (pas de serveur à nous).
+     En cas d'échec, on affiche le téléphone et l'email plutôt que de laisser croire que la demande est partie. */
   var form = document.getElementById('form-devis');
   if (form) {
+    var ENVOI = 'https://formsubmit.co/ajax/qualibois33@gmail.com';
+    var message = document.getElementById('form-message');
+    var bouton = form.querySelector('button[type="submit"]');
+    var libelle = bouton ? bouton.textContent : '';
+    var dire = function (texte, erreur) {
+      if (!message) return;
+      message.hidden = false;
+      message.classList.toggle('erreur', !!erreur);
+      message.textContent = texte;
+      message.focus();
+    };
+    var valeur = function (nom) { return (form.elements[nom].value || '').trim(); };
     form.addEventListener('submit', function (e) {
       e.preventDefault();
-      var m = document.getElementById('form-message');
-      if (m) {
-        m.hidden = false;
-        m.textContent = 'Maquette : sur le site final, votre demande sera envoyée par email à Qualibois 33, et vous recevrez une copie de confirmation.';
-        m.focus();
-      }
+      if (!valeur('nom') || !valeur('telephone')) { dire('Indiquez au moins votre nom et votre téléphone pour que nous puissions vous rappeler.', true); return; }
+      if (valeur('email') && !form.elements.email.validity.valid) { dire("L'adresse email ne semble pas correcte.", true); return; }
+      if (!form.elements.consentement.checked) { dire('Cochez la case d\'accord pour que nous puissions traiter votre demande.', true); return; }
+      var merci = 'Merci, votre demande est bien partie. Nous vous rappelons rapidement pour convenir d\'une visite.';
+      if (valeur('site_web')) { form.reset(); dire(merci); return; } // champ piège rempli : robot, on n'envoie rien
+      var donnees = {
+        'Nom': valeur('nom'),
+        'Téléphone': valeur('telephone'),
+        'Commune du chantier': valeur('commune') || 'non précisée',
+        'Type de projet': valeur('projet'),
+        'Message': valeur('message') || '(pas de message)',
+        '_subject': 'Demande de devis · ' + valeur('projet') + ' · ' + valeur('nom'),
+        '_template': 'table',
+        '_captcha': 'false'
+      };
+      if (valeur('email')) donnees.email = valeur('email');
+      if (bouton) { bouton.disabled = true; bouton.textContent = 'Envoi en cours…'; }
+      fetch(ENVOI, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(donnees)
+      }).then(function (r) {
+        return r.json().then(function (j) { return r.ok && String(j.success) === 'true'; });
+      }).catch(function () { return false; }).then(function (envoye) {
+        if (bouton) { bouton.disabled = false; bouton.textContent = libelle; }
+        if (envoye) { form.reset(); dire(merci); }
+        else dire('Votre demande n\'a pas pu être envoyée. Appelez-nous au 06 66 71 36 07 ou écrivez à qualibois33@gmail.com.', true);
+      });
     });
   }
   document.querySelectorAll('[data-annee]').forEach(function (el) { el.textContent = new Date().getFullYear(); });

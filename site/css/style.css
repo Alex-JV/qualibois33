@@ -232,6 +232,9 @@ p{margin:0 0 1em}
 .form .consentement{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px;color:var(--gris)}
 .form .consentement input{width:auto;margin-top:4px}
 .form-message{background:var(--sable);border-left:4px solid var(--brun);padding:14px 16px;border-radius:6px;font-size:15px}
+.form-message.erreur{border-left-color:#B3261E;background:#FBEDEB}
+.form .consentement a{color:inherit}
+.form button:disabled{opacity:.6;cursor:progress}
 .coordonnees{display:grid;gap:22px;align-content:start;background:var(--sable);border-radius:var(--radius);padding:30px 28px}
 .coordonnees .bloc{display:flex;gap:14px;align-items:flex-start}
 .coordonnees .bloc .ico{width:24px;height:24px;color:var(--brun);margin-top:3px}
@@ -401,3 +404,14 @@ p{margin:0 0 1em}
   .hero-portrait .portrait-net{display:none}
   .hero-portrait::after{background:linear-gradient(180deg,rgba(25,15,6,.10) 0%,rgba(25,15,6,.45) 45%,rgba(25,15,6,.82) 100%)}
 }
+
+/* Page de texte (mentions légales) */
+.page-texte .container{max-width:860px}
+.page-texte .fil{display:flex;gap:8px;font-size:15px;color:var(--gris);margin-bottom:18px}
+.page-texte .fil a{color:var(--brun);text-decoration:none}
+.page-texte h1{margin:0 0 8px}
+.page-texte h2{font-size:28px;text-transform:uppercase;letter-spacing:.02em;margin:44px 0 12px;scroll-margin-top:90px}
+.page-texte h3{font-size:21px;margin:24px 0 6px}
+.page-texte p{color:var(--gris);margin:0 0 12px}
+.page-texte p strong{color:var(--encre)}
+.page-texte .maj{margin-top:40px;font-size:15px}
