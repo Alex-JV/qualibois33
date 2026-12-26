@@ -282,7 +282,7 @@ FOOTER = '''
   </div>
 </footer>
 
-<script src="js/main.js?v=2"></script>
+<script src="js/main.js?v=3"></script>
 </body>
 </html>
 '''
@@ -372,7 +372,7 @@ VISIONNEUSE = '''
 
 def build_realisations():
     p = REALISATIONS
-    pied = FOOTER.replace('<script src="js/main.js?v=2"></script>', '<script src="js/main.js?v=2"></script>\n<script src="js/realisations.js"></script>')
+    pied = FOOTER.replace('<script src="js/main.js?v=3"></script>', '<script src="js/main.js?v=3"></script>\n<script src="js/realisations.js"></script>')
     assert pied != FOOTER
     return head(p) + header(p) + hero(p) + sommaire() + chantiers() + cta(p) + VISIONNEUSE + pied
 
@@ -412,7 +412,7 @@ LEGAL_CORPS = '''
     <p>Le formulaire de demande de devis recueille votre nom, votre téléphone et, si vous les indiquez, votre email, la commune du chantier, le type de projet et votre message. Ces informations servent uniquement à vous rappeler, à préparer la visite et à établir votre devis.</p>
     <p>Elles sont reçues par Qualibois 33, qui en est responsable, et ne sont ni vendues ni cédées. Elles sont conservées deux ans au maximum après notre dernier échange.</p>
     <h3>Acheminement du formulaire</h3>
-    <p>Votre demande nous parvient par email par l'intermédiaire du service d'envoi de formulaires FormSubmit, qui en conserve une copie pendant trente jours avant de la supprimer.</p>
+    <p>Votre demande nous parvient par email par l'intermédiaire du service d'envoi de formulaires Web3Forms (société Web3Creative, établie en Inde, serveurs aux États-Unis). Ce service en conserve une copie, avec l'adresse IP et le navigateur utilisés, pendant trois ans au maximum.</p>
     <h3>Vos droits</h3>
     <p>Vous pouvez à tout moment demander à consulter, corriger ou supprimer les informations qui vous concernent, ou vous opposer à leur utilisation, en écrivant à <a href="mailto:qualibois33@gmail.com">qualibois33@gmail.com</a> ou à l'adresse du siège. Si vous estimez que vos droits ne sont pas respectés, vous pouvez saisir la CNIL (<a href="https://www.cnil.fr/" target="_blank" rel="noopener">cnil.fr</a>).</p>
     <h3>Cookies et mesure d'audience</h3>

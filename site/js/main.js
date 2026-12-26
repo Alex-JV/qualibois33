@@ -41,11 +41,13 @@
     if (fermer) fermer.addEventListener('click', fermerMenu);
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') fermerMenu(); });
   }
-  /* Formulaire de devis : envoi par email à Qualibois 33 via le service FormSubmit (pas de serveur à nous).
+  /* Formulaire de devis : envoi par email à Qualibois 33 via le service Web3Forms (pas de serveur à nous).
+     La clé d'accès est publique par nature : elle désigne seulement la boîte qui reçoit les demandes.
      En cas d'échec, on affiche le téléphone et l'email plutôt que de laisser croire que la demande est partie. */
   var form = document.getElementById('form-devis');
   if (form) {
-    var ENVOI = 'https://formsubmit.co/ajax/qualibois33@gmail.com';
+    var ENVOI = 'https://api.web3forms.com/submit';
+    var CLE = 'acadba68-2b5c-4c27-b8b7-57d549908fbd';
     var message = document.getElementById('form-message');
     var bouton = form.querySelector('button[type="submit"]');
     var libelle = bouton ? bouton.textContent : '';
@@ -65,31 +67,27 @@
       var merci = 'Merci, votre demande est bien partie. Nous vous rappelons rapidement pour convenir d\'une visite.';
       if (valeur('site_web')) { form.reset(); dire(merci); return; } // champ piège rempli : robot, on n'envoie rien
       var donnees = {
+        'access_key': CLE,
+        'subject': 'Demande de devis · ' + valeur('projet') + ' · ' + valeur('nom'),
+        'from_name': 'Site Qualibois 33',
         'Nom': valeur('nom'),
         'Téléphone': valeur('telephone'),
         'Commune du chantier': valeur('commune') || 'non précisée',
         'Type de projet': valeur('projet'),
-        'Message': valeur('message') || '(pas de message)',
-        '_subject': 'Demande de devis · ' + valeur('projet') + ' · ' + valeur('nom'),
-        '_template': 'table',
-        '_captcha': 'false'
+        'Message': valeur('message') || '(pas de message)'
       };
-      if (valeur('email')) donnees.email = valeur('email');
+      if (valeur('email')) donnees.email = valeur('email'); // sert d'adresse de réponse
       if (bouton) { bouton.disabled = true; bouton.textContent = 'Envoi en cours…'; }
-      if (message) { message.classList.remove('erreur'); message.hidden = false; message.textContent = 'Envoi de votre demande, cela peut prendre quelques secondes…'; }
-      /* Corps « formulaire classique » plutôt que JSON : le navigateur n'a pas à faire de requête
-         préalable, ce qui divise l'attente par deux quand le service est lent. Abandon au bout de 45 s. */
-      var corps = new URLSearchParams();
-      Object.keys(donnees).forEach(function (cle) { corps.append(cle, donnees[cle]); });
+      if (message) { message.classList.remove('erreur'); message.hidden = false; message.textContent = 'Envoi de votre demande…'; }
       var arret = window.AbortController ? new AbortController() : null;
-      var minuterie = setTimeout(function () { if (arret) arret.abort(); }, 45000);
+      var minuterie = setTimeout(function () { if (arret) arret.abort(); }, 30000); // abandon au bout de 30 s
       fetch(ENVOI, {
         method: 'POST',
-        headers: { 'Accept': 'application/json' },
-        body: corps,
+        headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+        body: JSON.stringify(donnees),
         signal: arret ? arret.signal : undefined
       }).then(function (r) {
-        return r.json().then(function (j) { return r.ok && String(j.success) === 'true'; });
+        return r.json().then(function (j) { return r.ok && j.success === true; });
       }).catch(function () { return false; }).then(function (envoye) {
         clearTimeout(minuterie);
         if (bouton) { bouton.disabled = false; bouton.textContent = libelle; }
