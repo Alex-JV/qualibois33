@@ -62,3 +62,14 @@ puis `build-pages.py`. Liens directs : `realisations.html#<id du chantier>` et `
 - `MAQUETTE = True` dans `build-pages.py` : bandeau « Maquette v1 » et balise `noindex` sur les pages générées.
   Le jour de la bascule de qualibois33.com : passer à `False`, régénérer, et retirer à la main les mêmes
   éléments de `site/index.html` (bandeau, `noindex`, « Maquette v1 » du pied de page).
+
+## Bascule vers qualibois33.com (26/12/2026)
+
+- `MAQUETTE = False` dans `tools/build-pages.py` ; bandeau « Maquette », `noindex` et mention du pied de page
+  retirés aussi de `site/index.html` (écrit à la main).
+- Anciennes adresses du site WordPress (`/charpente/`, `/contact-2/`, `/politique-de-confidentialite/`…) : une petite
+  page de renvoi par adresse, générée depuis `REDIRECTIONS` (GitHub Pages ne sait pas rediriger). `site/404.html`
+  est la page servie pour toute adresse inconnue (liens ancrés à la racine du domaine).
+- Domaine : réglé dans GitHub (Settings → Pages → Custom domain) et dans la zone DNS chez LWS
+  (4 enregistrements A et 4 AAAA de GitHub Pages sur la racine, `www` en CNAME vers `alex-jv.github.io`).
+  Les enregistrements mail (MX, SPF, DMARC, `mail`) ne sont pas modifiés.

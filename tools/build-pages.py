@@ -1,13 +1,13 @@
 # -*- coding: utf-8 -*-
 """Génère les pages métier du site à partir d'un même gabarit (en-tête, menu, pied de page identiques).
 Usage : python3 tools/build-pages.py  →  écrit site/<page>.html pour chaque entrée de PAGES."""
-import pathlib, html
+import pathlib, html, re
 
 SITE = pathlib.Path(__file__).resolve().parent.parent / 'site'
 
-# Tant que le site est une maquette (hébergée sur github.io) : bandeau « Maquette » et balise noindex.
-# À passer à False le jour où qualibois33.com pointe sur ce site (et retirer les mêmes éléments de index.html).
-MAQUETTE = True
+# True remet le bandeau « Maquette » et la balise noindex sur les pages générées (index.html est écrit à la main).
+# Passé à False le 26/12/2026, jour de la bascule de qualibois33.com vers ce site.
+MAQUETTE = False
 NOINDEX = '<meta name="robots" content="noindex, nofollow">\n' if MAQUETTE else ''
 RUBAN = '<div class="ruban"><strong>Maquette v1</strong> · textes, chiffres et photos provisoires, à valider avec Qualibois 33</div>\n' if MAQUETTE else ''
 DOMAINE = 'https://qualibois33.com/'
@@ -437,6 +437,64 @@ def plan_du_site():
     (SITE / 'robots.txt').write_text(f'User-agent: *\nAllow: /\n\nSitemap: {DOMAINE}sitemap.xml\n', encoding='utf-8')
     print('écrit sitemap.xml et robots.txt')
 
+# Adresses de l'ancien site WordPress (et variantes avec barre finale) → pages du nouveau site.
+# GitHub Pages ne sait pas rediriger : chaque ancienne adresse reçoit une petite page qui renvoie vers la bonne.
+REDIRECTIONS = {
+    'charpente': 'charpente.html', 'couverture': 'couverture.html', 'zinguerie': 'zinguerie.html',
+    'amenagement-exterieur': 'amenagement-exterieur.html', 'gouttiere-aluminium': 'gouttiere-aluminium.html',
+    'ossature-bois': 'ossature-bois.html', 'avant-toit': 'avant-toit.html', 'realisations': 'realisations.html',
+    'mentions-legales': 'mentions-legales.html', 'contact': '#contact', 'contact-2': '#contact',
+    'politique-de-confidentialite': 'mentions-legales.html#confidentialite',
+}
+
+def redirections():
+    for ancien, cible in REDIRECTIONS.items():
+        url = DOMAINE + cible
+        d = SITE / ancien
+        d.mkdir(exist_ok=True)
+        (d / 'index.html').write_text(f'''<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Qualibois 33</title>
+<link rel="canonical" href="{url.split('#')[0]}">
+<meta name="robots" content="noindex">
+<meta http-equiv="refresh" content="0; url={url}">
+</head>
+<body>
+<p>Cette page a changé d'adresse : <a href="{url}">continuer vers le site de Qualibois 33</a>.</p>
+</body>
+</html>
+''', encoding='utf-8')
+    print('écrit', len(REDIRECTIONS), 'redirections')
+
+INTROUVABLE = {
+    'slug': '404',
+    'title': "Page introuvable · Qualibois 33",
+    'description': "Cette page n'existe pas ou a changé d'adresse.",
+    'sous': "Page introuvable.",
+    'hero': 'hero-charpente.jpg',
+}
+
+def build_introuvable():
+    """Page servie par GitHub Pages pour toute adresse inconnue, quelle que soit sa profondeur : liens ancrés à la racine."""
+    p = INTROUVABLE
+    tete = head(p).replace('<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">', 1)
+    tete = tete.replace('<link rel="canonical" href="https://qualibois33.com/404.html">\n', '')
+    corps = '''
+<section class="section page-texte">
+  <div class="container">
+    <h1 class="titre">Page introuvable</h1>
+    <p>Cette page n'existe pas ou a changé d'adresse depuis la refonte du site.</p>
+    <p><a class="btn btn-plein" href="index.html">Retour à l'accueil</a></p>
+    <p>Vous cherchez nos chantiers ? Ils sont sur la page <a href="realisations.html">Réalisations</a>. Pour un devis, appelez le <a href="tel:+33666713607">06 66 71 36 07</a> ou utilisez le <a href="index.html#contact">formulaire de contact</a>.</p>
+  </div>
+</section>
+'''
+    page = tete + header(p) + corps + FOOTER
+    # liens et fichiers relatifs → ancrés à la racine du site (les ancres « #… » et les adresses complètes ne bougent pas)
+    return re.sub(r'\b(href|src)="(?!#|/|https?:|mailto:|tel:)', r'\1="/', page)
+
 DEBUT, FIN = '<!-- vignettes-chantiers:debut -->', '<!-- vignettes-chantiers:fin -->'
 
 def maj_accueil():
@@ -462,3 +520,7 @@ if __name__ == '__main__':
     out.write_text(build_legal(), encoding='utf-8')
     print('écrit', out.name)
     plan_du_site()
+    redirections()
+    out = SITE / '404.html'
+    out.write_text(build_introuvable(), encoding='utf-8')
+    print('écrit', out.name)
