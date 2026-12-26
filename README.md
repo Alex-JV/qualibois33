@@ -12,10 +12,10 @@
 ## Mise en ligne de la maquette (GitHub Pages)
 
 Dépôt : https://github.com/Alex-JV/qualibois33 (compte Alex-JV, clé SSH `github.com-JV`).
-Lien public : https://alex-jv.github.io/qualibois33/
+Lien public : https://qualibois33.com/ (l'adresse https://alex-jv.github.io/qualibois33/ y renvoie).
 
 Chaque `git push` sur `main` republie le dossier `site/` via `.github/workflows/pages.yml`
-(une minute environ). Les pages portent une balise `noindex` tant que c'est une maquette.
+(une minute environ).
 
 ## Démo « charpente pièce par pièce » (retirée le 26/12/2026)
 
@@ -71,5 +71,9 @@ puis `build-pages.py`. Liens directs : `realisations.html#<id du chantier>` et `
   page de renvoi par adresse, générée depuis `REDIRECTIONS` (GitHub Pages ne sait pas rediriger). `site/404.html`
   est la page servie pour toute adresse inconnue (liens ancrés à la racine du domaine).
 - Domaine : réglé dans GitHub (Settings → Pages → Custom domain) et dans la zone DNS chez LWS
-  (4 enregistrements A et 4 AAAA de GitHub Pages sur la racine, `www` en CNAME vers `alex-jv.github.io`).
+  (4 enregistrements A de GitHub Pages sur la racine, pas de AAAA, `www` en CNAME vers `alex-jv.github.io`).
   Les enregistrements mail (MX, SPF, DMARC, `mail`) ne sont pas modifiés.
+- Certificat https : GitHub l'a délivré à 19h42 seulement, à la troisième demande. Les deux premières (domaine
+  retiré puis remis aussitôt) sont restées bloquées une heure chacune à l'état `authorization_created` ; la
+  troisième, avec cinq minutes d'attente entre le retrait et la remise, a abouti en neuf minutes.
+  « Enforce HTTPS » activé dans la foulée ; GitHub renouvelle le certificat tout seul.

@@ -79,16 +79,6 @@ def header(p):
 
 <a class="skip" href="#contenu">Aller au contenu</a>
 {RUBAN}
-<div class="topbar">
-  <div class="container">
-    <div class="gauche">Charpente, toiture et construction bois à Cestas, en Gironde</div>
-    <div class="droite">
-      <a href="tel:+33666713607"><svg class="ico"><use href="#i-tel"/></svg>06 66 71 36 07</a>
-      <a href="https://www.instagram.com/qualibois_33/" target="_blank" rel="noopener"><svg class="ico"><use href="#i-instagram"/></svg>Instagram</a>
-    </div>
-  </div>
-</div>
-
 <header class="entete">
   <div class="container">
     <a class="logo" href="index.html" aria-label="Qualibois 33, accueil"><img src="img/logo-qualibois33.png" alt="Qualibois 33, charpente et couverture" width="300" height="76"></a>
@@ -117,6 +107,11 @@ def hero(p):
         img = f'<picture><source media="(max-width: 1023px)" srcset="img/{p["hero_mobile"]}"><img class="fond" src="img/{p["hero"]}" alt="" fetchpriority="high"></picture>'
     else:
         img = f'<img class="fond" src="img/{p["hero"]}" alt="" fetchpriority="high">'
+    # Le téléphone et le devis sont déjà dans l'en-tête : la photo ne porte que le lien vers les chantiers
+    # du métier, plus le devis sur téléphone, où le bouton de l'en-tête est masqué.
+    metiers = {m[0] for m in METIERS}
+    chantiers_lien = (f'\n      <a class="btn btn-plein" href="realisations.html#m-{p["slug"]}">Voir nos réalisations</a>'
+                      if p['slug'] in metiers else '')
     return f'''
 <section class="hero hero-page{' hero-portrait' if p.get('hero_portrait') else ''}" aria-labelledby="titre-page">
   {img}
@@ -125,9 +120,8 @@ def hero(p):
     <p class="kicker">{e(p['kicker'])}</p>
     <h1 id="titre-page">{e(p['h1'])}</h1>
     <p class="sous">{e(p['sous'])}</p>
-    <div class="actions">
-      <a class="btn btn-plein" href="index.html#contact">Demander un devis gratuit</a>
-      <a class="btn btn-contour" href="tel:+33666713607"><svg class="ico"><use href="#i-tel"/></svg>06 66 71 36 07</a>
+    <div class="actions">{chantiers_lien}
+      <a class="btn btn-contour mobile-seul" href="index.html#contact">Demander un devis gratuit</a>
     </div>
   </div>
 </section>
