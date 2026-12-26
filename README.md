@@ -55,7 +55,9 @@ puis `build-pages.py`. Liens directs : `realisations.html#<id du chantier>` et `
   téléphone et l'email. Champ piège `site_web` contre les robots.
 - `site/mentions-legales.html` (mentions légales + politique de confidentialité, ancre `#confidentialite`) :
   texte dans `LEGAL_CORPS` de `tools/build-pages.py`. Pas de médiateur de la consommation indiqué (Yoan n'en a pas).
-- `site/favicon.ico`, `favicon.png`, `apple-touch-icon.png` : tirés du logo. `sitemap.xml` et `robots.txt`
+- Logo : fichiers d'origine du graphiste (reçus le 26/12/2026) dans `photos/logo-original/` (non versionné).
+  `site/img/logo-qualibois33.png` (logo horizontal de l'en-tête, fond transparent) et les icônes
+  `site/favicon.ico`, `favicon.png`, `apple-touch-icon.png` en sont tirés. `sitemap.xml` et `robots.txt`
   générés par `build-pages.py` pour le domaine définitif.
 - `MAQUETTE = True` dans `build-pages.py` : bandeau « Maquette v1 » et balise `noindex` sur les pages générées.
   Le jour de la bascule de qualibois33.com : passer à `False`, régénérer, et retirer à la main les mêmes
