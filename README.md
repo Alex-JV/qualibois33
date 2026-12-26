@@ -51,7 +51,7 @@ puis `build-pages.py`. Liens directs : `realisations.html#<id du chantier>` et `
 
 - Formulaire de l'accueil (`site/js/main.js`) : envoi par email à qualibois33@gmail.com via Web3Forms
   (`https://api.web3forms.com/submit`, JSON, clé d'accès publique dans le script), sans serveur. Offre gratuite :
-  250 demandes par mois. Le compte Web3Forms est celui de qualibois33@gmail.com (réglages, durée de conservation).
+  250 demandes par mois. Le compte Web3Forms est celui de qualibois33@gmail.com (réglages ; durée de conservation réglée sur un an le 26/12/2026).
   FormSubmit, essayé d'abord, a été abandonné : réponses de 6 à 25 secondes. Champ piège `site_web` contre les robots.
 - `site/mentions-legales.html` (mentions légales + politique de confidentialité, ancre `#confidentialite`) :
   texte dans `LEGAL_CORPS` de `tools/build-pages.py`. Pas de médiateur de la consommation indiqué (Yoan n'en a pas).
