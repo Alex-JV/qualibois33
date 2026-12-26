@@ -83,6 +83,7 @@ def header(p):
   <div class="container">
     <a class="logo" href="index.html" aria-label="Qualibois 33, accueil"><img src="img/logo-qualibois33.png" alt="Qualibois 33, charpente et couverture" width="300" height="76"></a>
     <div class="actions">
+      <a class="insta" href="https://www.instagram.com/qualibois_33/" target="_blank" rel="noopener" aria-label="Qualibois 33 sur Instagram"><svg class="ico"><use href="#i-instagram"/></svg></a>
       <a class="tel" href="tel:+33666713607"><svg class="ico"><use href="#i-tel"/></svg>06 66 71 36 07</a>
       <a class="btn btn-plein" href="index.html#contact"><svg class="ico"><use href="#i-devis"/></svg>Devis gratuit</a>
       <button class="burger" type="button" aria-expanded="false" aria-controls="menu"><span></span>Menu</button>
@@ -93,6 +94,7 @@ def header(p):
 <nav class="nav" id="menu" aria-label="Nos métiers">
   <button class="fermer" type="button">Fermer</button>
   <ul>{items}
+    <li class="nav-insta"><a href="https://www.instagram.com/qualibois_33/" target="_blank" rel="noopener"><svg class="ico"><use href="#i-instagram"/></svg>Instagram</a></li>
   </ul>
 </nav>
 

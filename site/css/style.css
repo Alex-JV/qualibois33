@@ -38,6 +38,9 @@ p{margin:0 0 1em}
 .entete .actions{display:flex;align-items:center;gap:18px}
 .tel{display:inline-flex;align-items:center;gap:8px;font-family:var(--display);font-size:22px;font-weight:600;color:var(--encre);text-decoration:none;letter-spacing:.02em}
 .tel .ico{width:22px;height:22px;color:var(--brun)}
+.insta{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:2px solid var(--ligne);border-radius:8px;color:var(--brun);transition:background .15s}
+.insta:hover{background:var(--sable)}
+.insta .ico{width:22px;height:22px}
 .burger{display:none;background:none;border:2px solid var(--ligne);border-radius:8px;padding:8px 10px;cursor:pointer;color:var(--encre);font-family:var(--display);font-size:16px;text-transform:uppercase;letter-spacing:.08em;align-items:center;gap:8px}
 .burger span{display:block;width:22px;height:2px;background:currentColor;box-shadow:0 -7px 0 currentColor,0 7px 0 currentColor}
 
@@ -48,6 +51,8 @@ p{margin:0 0 1em}
 .nav a:hover{background:var(--brun-fonce)}
 .nav a[aria-current="page"]{background:var(--brun-fonce);box-shadow:inset 0 -3px 0 var(--bois)}
 .nav .fermer{display:none}
+.nav .nav-insta{display:none}
+.nav .nav-insta a{display:flex;align-items:center;gap:10px}
 
 /* Boutons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;font-family:var(--display);text-transform:uppercase;letter-spacing:.07em;font-weight:600;font-size:18px;padding:13px 24px;border-radius:8px;text-decoration:none;border:2px solid transparent;cursor:pointer;line-height:1.1;transition:background .15s,color .15s,border-color .15s}
@@ -291,6 +296,8 @@ p{margin:0 0 1em}
   .logo img{height:46px}
   .entete .btn{display:none}
   .btn.mobile-seul{display:inline-flex}
+  .entete .insta{display:none}
+  .nav .nav-insta{display:block}
   .hero{min-height:460px}
   .hero .container{padding-block:44px 40px}
   .cartes,.cartes.compactes,.cartes.metiers,.galerie,.galerie.quatre,.colonnes,.etapes,.avis-liste{grid-template-columns:1fr}
